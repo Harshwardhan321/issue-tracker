@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import IssueForm from "./IssueForm";
 
 function IssueCard({ issue, onStatusChange, onDelete, onUpdate }) {
@@ -43,7 +44,11 @@ function IssueCard({ issue, onStatusChange, onDelete, onUpdate }) {
     return (
         <div className="card">
             <div className="card-header">
-                <h3>{issue.title}</h3>
+                <h3>
+                    <Link to={`/issues/${issue.id}`} className="title-link">
+                        {issue.title}
+                    </Link>
+                </h3>
                 <div className="card-actions">
                     <button className="secondary-btn" onClick={() => setEditing(true)} disabled={busy}>
                         Edit
