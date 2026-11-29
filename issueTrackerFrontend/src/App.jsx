@@ -1,29 +1,27 @@
 import { useEffect, useState } from "react";
 import { getIssues } from "./api/issueApi";
+import IssueList from "./components/IssueList";
+import "./App.css";
 
 function App() {
   const [issues, setIssues] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     getIssues()
         .then(setIssues)
-        .catch((err) => setError(err.message));
+        .catch((err) => setError(err.message))
+        .finally(() => setLoading(false));
   }, []);
 
-  if (error) return <p>Error: {error}</p>;
-
   return (
-      <div>
+      <div className="container">
         <h1>Issue Tracker</h1>
-        <p>Issues from backend: {issues.length}</p>
-        <ul>
-          {issues.map((issue) => (
-              <li key={issue.id}>
-                {issue.title} ({issue.status})
-              </li>
-          ))}
-        </ul>
+
+        {loading && <p className="message">Loading issues...</p>}
+        {error && <p className="error">{error}</p>}
+        {!loading && !error && <IssueList issues={issues} />}
       </div>
   );
 }
