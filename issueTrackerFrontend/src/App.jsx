@@ -22,6 +22,11 @@ function App() {
     setIssues((prev) => [created, ...prev]);
   }
 
+  async function handleUpdate(id, values) {
+    const updated = await updateIssue(id, values);
+    setIssues((prev) => prev.map((i) => (i.id === updated.id ? updated : i)));
+  }
+
   async function handleStatusChange(issue, status) {
     setActionError("");
     try {
@@ -61,6 +66,7 @@ function App() {
                 issues={issues}
                 onStatusChange={handleStatusChange}
                 onDelete={handleDelete}
+                onUpdate={handleUpdate}
             />
         )}
       </div>

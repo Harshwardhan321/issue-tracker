@@ -1,6 +1,6 @@
 import IssueCard from "./IssueCard";
 
-function IssueList({ issues, onStatusChange, onDelete }) {
+function IssueList({ issues, onStatusChange, onDelete, onUpdate }) {
     if (issues.length === 0) {
         return <p className="message">No issues found.</p>;
     }
@@ -13,6 +13,7 @@ function IssueList({ issues, onStatusChange, onDelete }) {
                     issue={issue}
                     onStatusChange={onStatusChange}
                     onDelete={onDelete}
+                    onUpdate={onUpdate}
                 />
             ))}
         </div>

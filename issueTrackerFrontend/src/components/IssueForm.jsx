@@ -7,7 +7,13 @@ const EMPTY_FORM = {
     priority: "MEDIUM",
 };
 
-function IssueForm({ initialValues = EMPTY_FORM, onSubmit, submitLabel = "Save", resetOnSuccess = false }) {
+function IssueForm({
+                       initialValues = EMPTY_FORM,
+                       onSubmit,
+                       onCancel,
+                       submitLabel = "Save",
+                       resetOnSuccess = false,
+                   })  {
     const [values, setValues] = useState(initialValues);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
@@ -86,9 +92,16 @@ function IssueForm({ initialValues = EMPTY_FORM, onSubmit, submitLabel = "Save",
 
             {error && <p className="error">{error}</p>}
 
-            <button type="submit" disabled={submitting}>
-                {submitting ? "Saving..." : submitLabel}
-            </button>
+            <div className="form-actions">
+                <button type="submit" disabled={submitting}>
+                    {submitting ? "Saving..." : submitLabel}
+                </button>
+                {onCancel && (
+                    <button type="button" className="secondary-btn" onClick={onCancel} disabled={submitting}>
+                        Cancel
+                    </button>
+                )}
+            </div>
         </form>
     );
 }

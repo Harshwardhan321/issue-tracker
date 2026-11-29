@@ -1,7 +1,9 @@
 import { useState } from "react";
+import IssueForm from "./IssueForm";
 
-function IssueCard({ issue, onStatusChange, onDelete }) {
+function IssueCard({ issue, onStatusChange, onDelete, onUpdate }) {
     const [busy, setBusy] = useState(false);
+    const [editing, setEditing] = useState(false);
     const created = new Date(issue.createdAt).toLocaleString();
 
     async function handleStatus(event) {
@@ -17,13 +19,39 @@ function IssueCard({ issue, onStatusChange, onDelete }) {
         setBusy(false);
     }
 
+    async function handleSave(values) {
+        await onUpdate(issue.id, values);
+        setEditing(false);
+    }
+
+    if (editing) {
+        return (
+            <IssueForm
+                initialValues={{
+                    title: issue.title,
+                    description: issue.description ?? "",
+                    status: issue.status,
+                    priority: issue.priority,
+                }}
+                onSubmit={handleSave}
+                onCancel={() => setEditing(false)}
+                submitLabel="Save changes"
+            />
+        );
+    }
+
     return (
         <div className="card">
             <div className="card-header">
                 <h3>{issue.title}</h3>
-                <button className="delete-btn" onClick={handleDelete} disabled={busy}>
-                    Delete
-                </button>
+                <div className="card-actions">
+                    <button className="secondary-btn" onClick={() => setEditing(true)} disabled={busy}>
+                        Edit
+                    </button>
+                    <button className="delete-btn" onClick={handleDelete} disabled={busy}>
+                        Delete
+                    </button>
+                </div>
             </div>
 
             {issue.description && <p>{issue.description}</p>}
